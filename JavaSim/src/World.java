@@ -25,6 +25,14 @@ public class World {
             }
             addEntity(new Predator(location));
         }
+        
+        for (int i = 0; i < Settings.STARTING_HUNTERS; i++) {
+            Location location = RandomFactory.randomEmptyLocation(grid);
+            if (location == null) {
+                break;
+            }
+            addEntity(new Hunter(location));
+        }
 
         for (int i = 0; i < Settings.STARTING_FOOD; i++) {
             Location location = RandomFactory.randomEmptyLocation(grid);
