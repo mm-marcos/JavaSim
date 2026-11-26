@@ -246,6 +246,10 @@ public class World {
             } else if (entity instanceof Predator && occupant instanceof Creature){
             	removeEntity(occupant);
             	ateSomething = true;
+            } else if (entity instanceof Hunter && occupant instanceof Predator){
+            	//casting to allow passing into resolveCombat
+            	resolveCombat((Hunter) entity, (Predator) occupant);
+            	return entity.isAlive();
             } else {
                 return false;
             }
