@@ -12,6 +12,10 @@ public class Hunter extends Entity {
         return 'H';
     }
     
+    public int getCurrentHealth() {
+    	return currentHealth;
+    }
+    
     @Override 
     public void takeTurn(World world){
         if (!isAlive()) {
@@ -40,5 +44,13 @@ public class Hunter extends Entity {
         }
 
     }
-
+    
+    public void takeDamage(int damage) {
+    	if (currentHealth > 0) {
+    		currentHealth -= damage;
+    	}
+    	if(currentHealth < 0) {
+    		currentHealth = 0;
+    	}
+    }
 }

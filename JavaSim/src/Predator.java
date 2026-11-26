@@ -1,6 +1,8 @@
 
 public class Predator extends Entity {
-    
+	private int maxHealth = 100;
+	private int currentHealth = maxHealth;
+	
 	public Predator(Location location) {
         super(location);
     }
@@ -8,6 +10,10 @@ public class Predator extends Entity {
     @Override
     public char getSymbol() {
         return 'P';
+    }
+    
+    public int getCurrentHealth() {
+    	return currentHealth;
     }
     
     @Override 
@@ -34,5 +40,13 @@ public class Predator extends Entity {
         }
 
     }
-
+    
+    public void takeDamage(int damage) {
+    	if (currentHealth > 0) {
+    		currentHealth -= damage;
+    	}
+    	if(currentHealth < 0) {
+    		currentHealth = 0;
+    	}
+    }
 }
