@@ -202,6 +202,23 @@ public class World {
         return nearestPredator;
     }
     
+    //TODO: tune combat logic 
+    private void resolveCombat(Hunter hunter, Predator predator) {
+    	predator.takeDamage(Settings.HUNTER_DAMAGE);
+    	
+    	if (predator.getCurrentHealth() <=0) {
+    		removeEntity(predator);
+    		return;
+    	}
+    	hunter.takeDamage(Settings.PREDATOR_DAMAGE);
+    	
+    	if (hunter.getCurrentHealth() <=0) {
+    		removeEntity(hunter);
+    		return;
+    	}
+
+    }
+    
     // This method moves an entity one cell and returns true if it eats food.
     public boolean moveEntity(Entity entity, Location nextLocation) {
         if (entity == null || nextLocation == null) {
