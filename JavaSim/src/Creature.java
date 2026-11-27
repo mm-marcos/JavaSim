@@ -1,11 +1,13 @@
 // This class represents a creature that searches for food and can starve.
 public class Creature extends Entity {
     private int turnsWithoutFood;
+    private int lastReproductionTurn;
 
     // This constructor creates a creature at the given location.
-    public Creature(Location location) {
+    public Creature(Location location, int currentTurn) {
         super(location);
         turnsWithoutFood = 0;
+        lastReproductionTurn = currentTurn;
     }
 
     // This method returns C so the grid can display a creature.
@@ -52,5 +54,15 @@ public class Creature extends Entity {
         if (turnsWithoutFood >= Settings.STARVATION_TURNS) {
             world.removeEntity(this);
         }
+    }
+    
+    public boolean canReproduce(World world) {
+    	if (isAlive()) {
+    		int thisTurn = world.getCurrentTurn();
+    		if (thisTurn - lastReproductionTurn >= Settings.REPRODUCTION_COOLDOWN) {
+    			return true;
+    		}
+    	}
+    	return false;
     }
 }

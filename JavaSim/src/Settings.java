@@ -34,4 +34,7 @@ public class Settings {
     // Predator's damage power
     public static  int PREDATOR_DAMAGE = 20;
     
+    // Creature reproduction turn cooldown
+    public static int REPRODUCTION_COOLDOWN = 5;
+    
 }

@@ -4,18 +4,20 @@ import java.util.ArrayList;
 public class World {
     private Entity[][] grid;
     private ArrayList<Entity> entities;
+    private int currentTurn;
 
     // This constructor creates the grid and places the starting creatures and food.
     public World() {
         grid = new Entity[Settings.GRID_HEIGHT][Settings.GRID_WIDTH];
         entities = new ArrayList<Entity>();
+        currentTurn = 0;
 
         for (int i = 0; i < Settings.STARTING_CREATURES; i++) {
             Location location = RandomFactory.randomEmptyLocation(grid);
             if (location == null) {
                 break;
             }
-            addEntity(new Creature(location));
+            addEntity(new Creature(location, currentTurn));
         }
         
         for (int i = 0; i < Settings.STARTING_PREDATORS; i++) {
@@ -274,6 +276,7 @@ public class World {
 
     // This method runs one turn for each entity, then gives empty cells a chance to grow food.
     public void takeTurn() {
+    	currentTurn ++;
         ArrayList<Entity> turnOrder = new ArrayList<Entity>();
 
         // Make a list of the entities that should act during this turn.
@@ -292,6 +295,11 @@ public class World {
         respawnFood();
     }
 
+    // Method used to track turns
+    public int getCurrentTurn() {
+        return currentTurn;
+    }
+    
     // This method checks each empty cell for a chance to receive new food.
     public void respawnFood() {
         for (int row = 0; row < grid.length; row++) {
