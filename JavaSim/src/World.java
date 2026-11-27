@@ -5,7 +5,7 @@ public class World {
     private Entity[][] grid;
     private ArrayList<Entity> entities;
     private int currentTurn;
-
+    
     // This constructor creates the grid and places the starting creatures and food.
     public World() {
         grid = new Entity[Settings.GRID_HEIGHT][Settings.GRID_WIDTH];
@@ -212,7 +212,6 @@ public class World {
         return nearestPredator;
     }
     
-    //TODO: tune combat logic 
     private void resolveCombat(Hunter hunter, Predator predator) {
     	predator.takeDamage(Settings.HUNTER_DAMAGE);
     	
@@ -228,6 +227,49 @@ public class World {
     	}
 
     }
+    
+    public boolean hasAdjacentCreature(Creature creature) {
+    	
+    	if(creature != null && creature.isAlive()) {
+    		
+        	int height = getHeight();
+        	int width = getWidth();
+    		
+            int row = creature.getLocation().getRow();
+            int column = creature.getLocation().getColumn();  
+            
+            if (row > 0) {
+            	Entity neighborAbove = grid[row - 1][column];
+            	if (neighborAbove instanceof Creature) {
+            	    return true;
+            	}
+            }
+            
+            if (row < height - 1) {
+                Entity neighborBelow = grid[row + 1][column];
+                if (neighborBelow instanceof Creature) {
+                	return true;
+                }
+            }
+            
+            if (column > 0) {
+                Entity neighborLeft = grid[row][column - 1];
+                if (neighborLeft instanceof Creature) {
+                	return true;
+                }
+            }
+            
+            if (column < width - 1) {
+                Entity neighborRight = grid[row][column + 1];
+                if (neighborRight instanceof Creature) {
+                	return true;
+                }
+            }
+            
+    	}
+    	return false;
+    }
+
     
     // This method moves an entity one cell and returns true if it eats food.
     public boolean moveEntity(Entity entity, Location nextLocation) {
