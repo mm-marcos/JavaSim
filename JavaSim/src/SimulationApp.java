@@ -87,10 +87,12 @@ public class SimulationApp {
 
                     if (entity == null) {
                         graphics.setColor(Color.WHITE);
+                    } else if (entity.isDamageFlashing()) {
+                        graphics.setColor(new Color(255, 215, 0));
                     } else if (entity.getSymbol() == 'F') {
                         graphics.setColor(new Color(80, 180, 90));
                     } else if (entity.getSymbol() == 'P') {
-                        graphics.setColor(new Color(255, 99, 71));
+                        graphics.setColor(new Color(255, 0, 0));
                     } else if (entity.getSymbol() == 'H'){
                     	graphics.setColor(new Color(128, 0, 128));
                     } else {

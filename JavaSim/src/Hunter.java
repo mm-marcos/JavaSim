@@ -48,6 +48,7 @@ public class Hunter extends Entity {
     public void takeDamage(int damage) {
     	if (currentHealth > 0) {
     		currentHealth -= damage;
+    		markDamaged();
     	}
     	if(currentHealth < 0) {
     		currentHealth = 0;
