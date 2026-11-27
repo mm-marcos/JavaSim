@@ -228,7 +228,7 @@ public class World {
 
     }
     
-    public boolean hasAdjacentCreature(Creature creature) {
+    public Creature findAdjacentCreature(Creature creature) {
     	
     	if(creature != null && creature.isAlive()) {
     		
@@ -241,33 +241,33 @@ public class World {
             if (row > 0) {
             	Entity neighborAbove = grid[row - 1][column];
             	if (neighborAbove instanceof Creature) {
-            	    return true;
+            		return (Creature) neighborAbove;
             	}
             }
             
             if (row < height - 1) {
                 Entity neighborBelow = grid[row + 1][column];
                 if (neighborBelow instanceof Creature) {
-                	return true;
+                	return (Creature) neighborBelow;
                 }
             }
             
             if (column > 0) {
                 Entity neighborLeft = grid[row][column - 1];
                 if (neighborLeft instanceof Creature) {
-                	return true;
+                	return (Creature) neighborLeft;
                 }
             }
             
             if (column < width - 1) {
                 Entity neighborRight = grid[row][column + 1];
                 if (neighborRight instanceof Creature) {
-                	return true;
+                	return (Creature) neighborRight;
                 }
             }
             
     	}
-    	return false;
+    	return null;
     }
 
     

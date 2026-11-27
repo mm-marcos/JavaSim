@@ -25,6 +25,11 @@ public class Creature extends Entity {
 
         boolean ateFood = false;
         Location foodLocation = world.findNearestFood(getLocation());
+        Creature adjacentCreature = world.findAdjacentCreature(this);
+        
+        if(adjacentCreature != null && adjacentCreature.canReproduce(world) && this.canReproduce(world)) {
+        	
+        }
 
         if (foodLocation != null) {
             int nextRow = getLocation().getRow();
