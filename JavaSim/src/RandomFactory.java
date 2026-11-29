@@ -9,9 +9,9 @@ public class RandomFactory {
         int emptyCount = 0;
 
         for (int row = 0; row < grid.length; row++) {
-            for (int column = 0; column < grid[row].length; column++) {
-                if (grid[row][column] == null) {
-                    emptyCount = emptyCount + 1;
+            for (int col = 0; col < grid[row].length; col++) {
+                if (grid[row][col] == null) {
+                    emptyCount ++;
                 }
             }
         }
@@ -19,17 +19,17 @@ public class RandomFactory {
         if (emptyCount == 0) {
             return null;
         }
-
-        int chosenEmptyCell = random.nextInt(emptyCount);
-        int currentEmptyCell = 0;
+        
+        int chosen = random.nextInt(emptyCount);
+        int current = 0;
 
         for (int row = 0; row < grid.length; row++) {
-            for (int column = 0; column < grid[row].length; column++) {
-                if (grid[row][column] == null) {
-                    if (currentEmptyCell == chosenEmptyCell) {
-                        return new Location(row, column);
+            for (int col = 0; col < grid[row].length; col++) {
+                if (grid[row][col] == null) {
+                    if (current == chosen) {
+                        return new Location(row, col);
                     }
-                    currentEmptyCell = currentEmptyCell + 1;
+                    current ++;
                 }
             }
         }
@@ -39,20 +39,12 @@ public class RandomFactory {
 
     // This method returns true when a random percentage check succeeds.
     public static boolean shouldRespawn(int percent) {
-        if (percent <= 0) {
-            return false;
-        }
-
-        if (percent >= 100) {
-            return true;
-        }
-
+        
+    	if (percent <= 0) return false;
+        if (percent >= 100) return true;
+        
         int number = random.nextInt(100);
 
-        if (number < percent) {
-            return true;
-        }
-
-        return false;
+        return (number < percent);
     }
 }

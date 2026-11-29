@@ -4,7 +4,7 @@ public class Location {
     private int column;
 
     // This constructor creates a location from a row and a column.
-    public Location(int row, int column) {
+    public Location(int row, int column) {							
         this.row = row;
         this.column = column;
     }

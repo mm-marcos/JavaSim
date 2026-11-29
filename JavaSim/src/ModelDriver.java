@@ -5,7 +5,7 @@ public class ModelDriver {
     public static void main(String[] args) {
         World world = new World();
 
-        for (int turn = 1; turn <= 20; turn++) {
+        for (int turn = 1; turn <= 100; turn++) {
             world.takeTurn();
             
             try {
