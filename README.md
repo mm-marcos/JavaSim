@@ -4,7 +4,14 @@ JavaSim is a zero-player simulation of a grid-based ecosystem featuring multiple
 
 <b>Project Objective:</b> explore and apply core Java programming concepts by developing a multi-agent simulation with autonomous behaviors.
 
-### Demo
+## Demo
+
+<b>Key: </b>
+- 🟩 **Green:** Food source
+- 🟦 **Blue:** Creature
+- 🟥 **Red:** Predator
+- 🟪 **Purple:** Hunter
+- 🟨 **Yellow:** Attacking
 
 Creature Behavior
 
