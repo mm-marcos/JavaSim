@@ -6,16 +6,21 @@ JavaSim is a zero-player simulation of a grid-based ecosystem featuring multiple
 
 ### Demo
 
+Creature Behavior
+
 <img width="250" height="305" alt="CreatureBehavior" src="https://github.com/user-attachments/assets/c42b81f1-8eaa-473c-b944-3988a3bcf511" />
 
+Predator Behavior
 
-https://github.com/user-attachments/assets/7616c693-b321-4a88-9935-c7ab11dbb562
+<img width="250" height="305" alt="PredatorBehavior" src="https://github.com/user-attachments/assets/8b704388-be76-444c-8aaa-f795c40217af" />
 
-https://github.com/user-attachments/assets/90d7183c-e5bd-4318-aaa5-ecebbac1a8c2
+Hunter Behavior
 
-https://github.com/user-attachments/assets/2d4d4e82-e5dd-439c-9892-c21328a3c83b
+<img width="250" height="305" alt="HunterBehavior" src="https://github.com/user-attachments/assets/a2f3d689-25d9-4679-81f2-d1222ecc743f" />
 
-https://github.com/user-attachments/assets/0322f27b-9ee9-40d4-bfaf-5ffc1d206573
+Creature Reproduction
+
+<img width="250" height="305" alt="CreatureReproduction" src="https://github.com/user-attachments/assets/1184cbd7-159c-4d0d-b85e-170688e27f5a" />
 
 
 ### Built With
