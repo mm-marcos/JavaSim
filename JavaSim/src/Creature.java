@@ -27,9 +27,19 @@ public class Creature extends Entity {
         Location foodLocation = world.findNearestFood(getLocation());
         Creature adjacentCreature = world.findAdjacentCreature(this);
         
-        if(adjacentCreature != null && adjacentCreature.canReproduce(world) && this.canReproduce(world)) {
-        	
-        }
+        if (adjacentCreature != null && adjacentCreature.canReproduce(world) && this.canReproduce(world)) {
+        	Location offspringLocation = world.findEmptyAdjacentLocation(this);
+
+        	    if (offspringLocation == null) { 
+        	    	offspringLocation = world.findEmptyAdjacentLocation(adjacentCreature);
+        	    }
+        	    
+        	    if (offspringLocation != null) {
+        	    	world.addEntity(new Creature(offspringLocation, world.getCurrentTurn()));
+        	    	resetReproductionCooldown(world);
+        	    	adjacentCreature.resetReproductionCooldown(world);
+        	    }
+        	}
 
         if (foodLocation != null) {
             int nextRow = getLocation().getRow();
@@ -69,5 +79,9 @@ public class Creature extends Entity {
     		}
     	}
     	return false;
+    }
+    
+    public void resetReproductionCooldown(World world) {
+        lastReproductionTurn = world.getCurrentTurn();
     }
 }

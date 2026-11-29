@@ -269,7 +269,48 @@ public class World {
     	}
     	return null;
     }
+    
+    public Location findEmptyAdjacentLocation(Creature creature) {
 
+    	    	
+    	if(creature != null && creature.isAlive()) {
+    		
+        	int height = getHeight();
+        	int width = getWidth();
+    		
+            int row = creature.getLocation().getRow();
+            int column = creature.getLocation().getColumn();  
+            
+            if (row > 0) {
+            	Entity above = grid[row - 1][column];
+            	if (above == null) {
+            		return new Location(row - 1, column);
+            	}
+            }
+            
+            if (row < height - 1) {
+            	Entity below = grid[row + 1][column];
+                if (below == null) {
+                	return new Location(row + 1, column);
+                }
+            }
+            
+            if (column > 0) {
+            	Entity left = grid[row][column - 1];
+                if (left == null) {
+                	return new Location(row, column - 1);
+                }
+            }
+            
+            if (column < width - 1) {
+            	Entity right = grid[row][column + 1];
+                if (right == null) {
+                	return new Location(row, column + 1);
+                }   
+            }
+    	}
+    	return null;
+    }
     
     // This method moves an entity one cell and returns true if it eats food.
     public boolean moveEntity(Entity entity, Location nextLocation) {
@@ -354,6 +395,16 @@ public class World {
             }
         }
     }
+    
+//    public void respawnFood() {
+//        if (RandomFactory.shouldRespawn(Settings.FOOD_RESPAWN_PERCENT)) {
+//            Location location = RandomFactory.randomEmptyLocation(grid);
+//
+//            if (location != null) {
+//                addEntity(new Food(location));
+//            }
+//        }
+//    }
 
     // This method returns the grid so the view can draw its current contents.
     public Entity[][] getGrid() {
