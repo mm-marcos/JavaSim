@@ -135,7 +135,7 @@ public class World {
         return nearestFood;
     }
 
-    
+    // Finds the nearest living Creature and returns its grid location.
     public Location findNearestCreature(Location start) {
         if (start == null) {
             return null;
@@ -174,6 +174,7 @@ public class World {
         return nearestCreature;
     }
     
+    // Finds the nearest living Predator and returns its grid location.
     public Location findNearestPredator(Location start) {
         if (start == null) {
             return null;
@@ -212,6 +213,7 @@ public class World {
         return nearestPredator;
     }
     
+    // Handles combat between a Hunter and Predator by applying damage and removing defeated entities.
     private void resolveCombat(Hunter hunter, Predator predator) {
     	predator.takeDamage(Settings.HUNTER_DAMAGE);
     	
@@ -228,6 +230,7 @@ public class World {
 
     }
     
+    // Checks the four adjacent cells and returns a neighboring Creature if one exists.
     public Creature findAdjacentCreature(Creature creature) {
     	
     	if(creature != null && creature.isAlive()) {
@@ -270,6 +273,7 @@ public class World {
     	return null;
     }
     
+    // Checks the four adjacent cells and returns an empty Location for Creature reproduction.
     public Location findEmptyAdjacentLocation(Creature creature) {
 
     	    	
@@ -395,16 +399,6 @@ public class World {
             }
         }
     }
-    
-//    public void respawnFood() {
-//        if (RandomFactory.shouldRespawn(Settings.FOOD_RESPAWN_PERCENT)) {
-//            Location location = RandomFactory.randomEmptyLocation(grid);
-//
-//            if (location != null) {
-//                addEntity(new Food(location));
-//            }
-//        }
-//    }
 
     // This method returns the grid so the view can draw its current contents.
     public Entity[][] getGrid() {
