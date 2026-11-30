@@ -12,10 +12,12 @@ public class Predator extends Entity {
         return 'P';
     }
     
+    // Tracks the Predator's current health.
     public int getCurrentHealth() {
     	return currentHealth;
     }
     
+    // Controls the Predator's behavior during each simulation turn. Predators chase creatures.
     @Override 
     public void takeTurn(World world){
         Location creatureLocation = world.findNearestCreature(getLocation());
@@ -41,10 +43,11 @@ public class Predator extends Entity {
 
     }
     
+    // Reduces the Predator's health when it takes damage.
     public void takeDamage(int damage) {
     	if (currentHealth > 0) {
     		currentHealth -= damage;
-    		markDamaged();
+    		markDamaged(); 
     	}
     	if(currentHealth < 0) {
     		currentHealth = 0;

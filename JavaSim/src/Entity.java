@@ -30,10 +30,12 @@ public abstract class Entity {
         this.alive = alive;
     }
     
+    // Records the time when the entity takes damage to trigger a visual flash.
     public void markDamaged() {
         combatTime = System.currentTimeMillis();
     }
-
+    
+    // Checks whether less than 300 milliseconds have passed since the entity took damage.
     public boolean isDamageFlashing() {
         return System.currentTimeMillis() - combatTime < 300;
     }

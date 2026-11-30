@@ -16,7 +16,7 @@ public class Creature extends Entity {
         return 'C';
     }
 
-    // This method moves the creature toward its nearest food and checks for starvation.
+    // This method moves the creature toward its nearest food, checks for starvation, and reproduction conditions.
     @Override
     public void takeTurn(World world) {
         if (!isAlive()) {
@@ -71,6 +71,7 @@ public class Creature extends Entity {
         }
     }
     
+    // Checks whether the Creature is alive and has waited long enough to reproduce again.
     public boolean canReproduce(World world) {
     	if (isAlive()) {
     		int thisTurn = world.getCurrentTurn();
@@ -81,6 +82,7 @@ public class Creature extends Entity {
     	return false;
     }
     
+    // Resets the Creature's reproduction cooldown by recording the current simulation turn.
     public void resetReproductionCooldown(World world) {
         lastReproductionTurn = world.getCurrentTurn();
     }

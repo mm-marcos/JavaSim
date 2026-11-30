@@ -6,7 +6,7 @@ public class World {
     private ArrayList<Entity> entities;
     private int currentTurn;
     
-    // This constructor creates the grid and places the starting creatures and food.
+    // This constructor creates the grid and places the starting entities.
     public World() {
         grid = new Entity[Settings.GRID_HEIGHT][Settings.GRID_WIDTH];
         entities = new ArrayList<Entity>();

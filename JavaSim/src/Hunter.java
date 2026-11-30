@@ -12,10 +12,12 @@ public class Hunter extends Entity {
         return 'H';
     }
     
+    // Tracks the Hunter's current health.
     public int getCurrentHealth() {
     	return currentHealth;
     }
     
+    // Controls the Hunter's behavior during each simulation turn. Hunter's chase predators.
     @Override 
     public void takeTurn(World world){
         if (!isAlive()) {
@@ -45,10 +47,11 @@ public class Hunter extends Entity {
 
     }
     
+    // Reduces the Hunter's health when it takes damage.
     public void takeDamage(int damage) {
     	if (currentHealth > 0) {
     		currentHealth -= damage;
-    		markDamaged();
+    		markDamaged();  // Triggers the damage visual effect.
     	}
     	if(currentHealth < 0) {
     		currentHealth = 0;
